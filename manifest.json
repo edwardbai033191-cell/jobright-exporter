@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Jobright Exporter (All-in-Page, correct response)",
+  "version": "1.6.0",
+  "description": "Extension only injects code. All UI/fetch/download runs inside page. Parses result.jobList and jobResult.publishTime.",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js"
+      ],
+      "matches": [
+        "https://jobright.ai/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://jobright.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
